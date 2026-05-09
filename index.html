@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radhe Clinic & Skin Care – Katargam, Surat</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --sage: #8a9e7a;
+    --deep-green: #2d4a2d;
+    --warm-brown: #7a5c3a;
+    --light-sage: #d4e0ca;
+    --off-white: #fdfaf5;
+    --text: #2a2a1e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Jost', sans-serif; background: var(--off-white); color: var(--text); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(253,250,245,0.95); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--light-sage);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4rem; height: 70px;
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--deep-green); letter-spacing: 0.02em; }
+  .logo span { font-style: italic; color: var(--warm-brown); }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a { text-decoration: none; color: var(--text); font-size: 0.85rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.3s; }
+  nav ul a:hover { color: var(--sage); }
+  .nav-cta { background: var(--deep-green); color: #fff !important; padding: 0.55rem 1.4rem; border-radius: 2px; font-weight: 500 !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--light-sage) 50%, var(--cream) 100%);
+    position: relative; overflow: hidden; padding: 8rem 4rem 4rem;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -20%; right: -10%;
+    width: 60vw; height: 60vw; max-width: 700px; max-height: 700px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(138,158,122,0.18) 0%, transparent 70%);
+  }
+  .hero::after {
+    content: '✦'; position: absolute; bottom: 10%; left: 5%;
+    font-size: 8rem; color: rgba(138,158,122,0.08); font-family: serif;
+  }
+  .hero-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .hero-tag { display: inline-block; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage); border: 1px solid var(--sage); padding: 0.4rem 1rem; margin-bottom: 1.5rem; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 4vw, 4rem); line-height: 1.15; color: var(--deep-green); margin-bottom: 1.5rem; }
+  .hero h1 em { font-style: italic; color: var(--warm-brown); }
+  .hero p { font-size: 1.05rem; line-height: 1.8; color: #5a5a4a; max-width: 480px; margin-bottom: 2.5rem; font-weight: 300; }
+  .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--deep-green); color: #fff; padding: 1rem 2.2rem; text-decoration: none; font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase; transition: background 0.3s; }
+  .btn-primary:hover { background: var(--warm-brown); }
+  .btn-outline { border: 1.5px solid var(--deep-green); color: var(--deep-green); padding: 1rem 2.2rem; text-decoration: none; font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase; transition: all 0.3s; }
+  .btn-outline:hover { background: var(--deep-green); color: #fff; }
+  .hero-card { background: #fff; border-radius: 4px; padding: 2.5rem; box-shadow: 0 4px 40px rgba(45,74,45,0.08); border-top: 4px solid var(--sage); }
+  .hero-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--deep-green); margin-bottom: 1rem; }
+  .hero-card .info-row { display: flex; align-items: flex-start; gap: 0.8rem; margin-bottom: 0.9rem; font-size: 0.9rem; color: #5a5a4a; }
+  .info-icon { font-size: 1.1rem; margin-top: 0.1rem; }
+  .hours-list { margin-top: 1rem; }
+  .hours-row { display: flex; justify-content: space-between; font-size: 0.85rem; color: #5a5a4a; padding: 0.4rem 0; border-bottom: 1px solid var(--light-sage); }
+
+  /* SECTION COMMON */
+  section { padding: 6rem 4rem; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage); margin-bottom: 0.8rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3vw, 3rem); color: var(--deep-green); margin-bottom: 1.5rem; }
+  .section-title em { font-style: italic; color: var(--warm-brown); }
+
+  /* PHILOSOPHY */
+  .philosophy { background: var(--deep-green); color: #fff; }
+  .philosophy .section-label { color: var(--light-sage); }
+  .philosophy .section-title { color: #fff; }
+  .philosophy .section-title em { color: var(--light-sage); }
+  .phil-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .phil-text p { font-size: 1.05rem; line-height: 1.9; color: rgba(255,255,255,0.8); margin-bottom: 1.2rem; font-weight: 300; }
+  .phil-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .pillar { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 1.5rem; border-radius: 4px; }
+  .pillar-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--light-sage); margin-bottom: 0.5rem; }
+  .pillar h4 { font-size: 0.9rem; font-weight: 500; letter-spacing: 0.05em; color: #fff; margin-bottom: 0.4rem; }
+  .pillar p { font-size: 0.82rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+  /* SERVICES */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .service-card { border: 1px solid var(--light-sage); padding: 2rem; border-radius: 4px; transition: all 0.3s; cursor: default; }
+  .service-card:hover { border-color: var(--sage); box-shadow: 0 4px 20px rgba(45,74,45,0.08); transform: translateY(-3px); }
+  .service-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--deep-green); margin-bottom: 0.6rem; }
+  .service-card p { font-size: 0.85rem; line-height: 1.7; color: #6a6a5a; font-weight: 300; }
+
+  /* APPROACH */
+  .approach { background: var(--cream); }
+  .approach-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .step { text-align: center; padding: 2rem 1rem; }
+  .step-line { width: 40px; height: 2px; background: var(--sage); margin: 0.8rem auto 1rem; }
+  .step-num { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--light-sage); }
+  .step h4 { font-size: 0.9rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--deep-green); margin-bottom: 0.5rem; }
+  .step p { font-size: 0.82rem; color: #6a6a5a; line-height: 1.6; font-weight: 300; }
+
+  /* TESTIMONIALS */
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .testi-card { background: #fff; padding: 2rem; border-radius: 4px; box-shadow: 0 2px 16px rgba(45,74,45,0.06); border-left: 3px solid var(--sage); }
+  .testi-stars { color: var(--warm-brown); font-size: 1rem; margin-bottom: 0.8rem; }
+  .testi-card p { font-size: 0.88rem; line-height: 1.8; color: #5a5a4a; font-style: italic; margin-bottom: 1rem; }
+  .testi-author { font-size: 0.8rem; font-weight: 500; color: var(--deep-green); letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* CONTACT */
+  .contact { background: var(--off-white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--deep-green); margin-bottom: 1.5rem; }
+  .contact-detail { display: flex; gap: 1rem; margin-bottom: 1.2rem; align-items: flex-start; }
+  .contact-detail .icon { width: 42px; height: 42px; background: var(--light-sage); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .contact-detail div strong { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sage); margin-bottom: 0.2rem; }
+  .contact-detail div span { font-size: 0.9rem; color: var(--text); line-height: 1.5; }
+  .appt-form { background: var(--cream); padding: 2.5rem; border-radius: 4px; }
+  .appt-form h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--deep-green); margin-bottom: 1.5rem; }
+  .form-row { margin-bottom: 1.2rem; }
+  .form-row label { display: block; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage); margin-bottom: 0.4rem; }
+  .form-row input, .form-row select, .form-row textarea { width: 100%; padding: 0.8rem 1rem; border: 1px solid var(--light-sage); background: #fff; font-family: 'Jost', sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.3s; border-radius: 2px; }
+  .form-row input:focus, .form-row select:focus, .form-row textarea:focus { border-color: var(--sage); }
+  .form-row textarea { height: 90px; resize: none; }
+  .form-submit { width: 100%; background: var(--deep-green); color: #fff; border: none; padding: 1rem; font-family: 'Jost', sans-serif; font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background 0.3s; }
+  .form-submit:hover { background: var(--warm-brown); }
+
+  /* FOOTER */
+  footer { background: var(--text); color: rgba(255,255,255,0.7); padding: 3rem 4rem; text-align: center; }
+  footer .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #fff; margin-bottom: 0.5rem; }
+  footer p { font-size: 0.82rem; line-height: 1.8; }
+  footer .footer-links { display: flex; justify-content: center; gap: 2rem; margin: 1rem 0; }
+  footer .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.05em; transition: color 0.3s; }
+  footer .footer-links a:hover { color: var(--light-sage); }
+
+  @media(max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    nav ul { gap: 1rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero-inner, .phil-grid, .contact-grid { grid-template-columns: 1fr; }
+    .services-grid, .testi-grid { grid-template-columns: 1fr 1fr; }
+    .approach-steps, .phil-pillars { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Radhe <span>Clinic</span> & Skin Care</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#approach">Our Approach</a></li>
+    <li><a href="#contact" class="nav-cta">Book Appointment</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Holistic Skin & Medical Care · Katargam, Surat</div>
+      <h1>Healing Through <em>Nature,</em> Science & Lifestyle</h1>
+      <p>At Radhe Clinic & Skin Care, we treat the whole person — not just the symptoms. Our integrative approach combines modern dermatology with lifestyle-focused care for lasting skin and health transformation.</p>
+      <div class="btn-group">
+        <a href="#contact" class="btn-primary">Book Appointment</a>
+        <a href="#services" class="btn-outline">Our Services</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>📍 Clinic Information</h3>
+      <div class="info-row"><span class="info-icon">🏥</span><span>444-45, Lalita, Behind Kantareshwar Temple, 7 Katargam Road, Katargam, Surat – 395004</span></div>
+      <div class="info-row"><span class="info-icon">📞</span><span>Call us for appointments</span></div>
+      <div class="info-row"><span class="info-icon">🌿</span><span>Holistic · Dermatology · General Medicine</span></div>
+      <div class="hours-list">
+        <div class="hours-row"><span>Mon – Sat</span><span>9:00 AM – 8:00 PM</span></div>
+        <div class="hours-row"><span>Sunday</span><span>10:00 AM – 2:00 PM</span></div>
+        <div class="hours-row"><span>Emergency</span><span>Available on call</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="philosophy" id="about">
+  <div class="section-inner">
+    <div class="phil-grid">
+      <div class="phil-text">
+        <div class="section-label">Our Philosophy</div>
+        <h2 class="section-title">Treating the Body <em>as a Whole</em></h2>
+        <p>Most skin conditions are a reflection of what happens internally. At Radhe Clinic, we look beyond the surface to understand the root causes — diet, lifestyle, stress, and environmental triggers.</p>
+        <p>We believe the best medicine begins with listening, education, and empowering patients with tools to heal naturally. Prescription drugs are a last resort, not a first response.</p>
+        <a href="#contact" class="btn-primary" style="margin-top:1rem; display:inline-block;">Start Your Journey</a>
+      </div>
+      <div class="phil-pillars">
+        <div class="pillar"><div class="pillar-num">01</div><h4>Listen First</h4><p>Deep consultation to understand your full health picture before any treatment.</p></div>
+        <div class="pillar"><div class="pillar-num">02</div><h4>Lifestyle Focus</h4><p>Empowering changes in diet, sleep & stress management for lasting results.</p></div>
+        <div class="pillar"><div class="pillar-num">03</div><h4>Natural Therapies</h4><p>Prioritizing natural treatments that work with your body, not against it.</p></div>
+        <div class="pillar"><div class="pillar-num">04</div><h4>Evidence-Based</h4><p>Blending holistic wisdom with modern dermatological science and research.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-inner">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Specialty <em>Treatments</em></h2>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon">🌸</div><h3>Acne & Skin Care</h3><p>Comprehensive acne management addressing hormonal, dietary, and topical factors for clear, healthy skin.</p></div>
+      <div class="service-card"><div class="service-icon">✨</div><h3>Anti-Ageing Treatments</h3><p>Non-invasive skin rejuvenation therapies to restore radiance and reduce fine lines naturally.</p></div>
+      <div class="service-card"><div class="service-icon">💧</div><h3>Pigmentation & Melasma</h3><p>Targeted treatments for uneven skin tone, dark spots, and sun damage with lifestyle guidance.</p></div>
+      <div class="service-card"><div class="service-icon">🌿</div><h3>Holistic Skin Therapy</h3><p>Herbal and natural skin treatments addressing root imbalances to heal from within.</p></div>
+      <div class="service-card"><div class="service-icon">🩺</div><h3>General Medical Care</h3><p>Primary care services for the whole family with a focus on preventive and integrative medicine.</p></div>
+      <div class="service-card"><div class="service-icon">💆</div><h3>Lifestyle Counselling</h3><p>Personalised nutrition, sleep, and stress guidance as the foundation of lasting skin health.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="approach" id="approach">
+  <div class="section-inner">
+    <div class="section-label">How We Work</div>
+    <h2 class="section-title">Our <em>4-Step</em> Healing Approach</h2>
+    <div class="approach-steps">
+      <div class="step"><div class="step-num">01</div><div class="step-line"></div><h4>Consultation</h4><p>In-depth evaluation of your health history, skin type, and lifestyle factors.</p></div>
+      <div class="step"><div class="step-num">02</div><div class="step-line"></div><h4>Root Cause Analysis</h4><p>Identifying internal and external triggers behind your skin and health concerns.</p></div>
+      <div class="step"><div class="step-num">03</div><div class="step-line"></div><h4>Personalised Plan</h4><p>A tailored treatment and lifestyle plan crafted specifically for your needs.</p></div>
+      <div class="step"><div class="step-num">04</div><div class="step-line"></div><h4>Ongoing Support</h4><p>Follow-up care and education to maintain your results and prevent recurrence.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-inner">
+    <div class="section-label">Patient Stories</div>
+    <h2 class="section-title">What Our <em>Patients</em> Say</h2>
+    <div class="testi-grid">
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p>"After years of treating my acne with antibiotics that kept coming back, Radhe Clinic helped me understand the lifestyle changes I needed. My skin has never been better."</p><span class="testi-author">– Priya M., Katargam</span></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p>"The holistic approach is completely different from other clinics I visited. They actually listened to my full history and created a plan that worked."</p><span class="testi-author">– Ramesh P., Surat</span></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p>"My pigmentation issue was treated naturally without harsh chemicals. Grateful for the doctor's patience and thorough explanation of the treatment process."</p><span class="testi-author">– Neha S., Vadodara</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="section-label">Reach Us</div>
+    <h2 class="section-title">Book Your <em>Consultation</em></h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Visit Radhe Clinic</h3>
+        <div class="contact-detail"><div class="icon">📍</div><div><strong>Address</strong><span>444-45, Lalita, Behind Kantareshwar Temple,<br>7 Katargam Road, Katargam, Surat – 395004</span></div></div>
+        <div class="contact-detail"><div class="icon">🕐</div><div><strong>Hours</strong><span>Mon–Sat: 9 AM – 8 PM<br>Sunday: 10 AM – 2 PM</span></div></div>
+        <div class="contact-detail"><div class="icon">🌿</div><div><strong>Specialties</strong><span>Skin Care · Holistic Medicine · General Practice</span></div></div>
+        <div class="contact-detail"><div class="icon">💬</div><div><strong>Languages</strong><span>Gujarati, Hindi, English</span></div></div>
+      </div>
+      <div class="appt-form">
+        <h3>Request an Appointment</h3>
+        <div class="form-row"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+        <div class="form-row"><label>Mobile Number</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+        <div class="form-row"><label>Concern</label><select><option>Acne & Breakouts</option><option>Pigmentation / Melasma</option><option>Anti-Ageing</option><option>General Skin Care</option><option>Holistic Consultation</option><option>General Medicine</option></select></div>
+        <div class="form-row"><label>Message</label><textarea placeholder="Briefly describe your concern..."></textarea></div>
+        <button class="form-submit">Request Appointment →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Radhe Clinic & Skin Care</div>
+  <p>444-45, Lalita, Behind Kantareshwar Temple, 7 Katargam Rd, Katargam, Surat – 395004</p>
+  <div class="footer-links">
+    <a href="#about">About</a><a href="#services">Services</a><a href="#approach">Approach</a><a href="#contact">Contact</a>
+  </div>
+  <p style="font-size:0.75rem; opacity:0.4; margin-top:1rem;">© 2025 Radhe Clinic & Skin Care. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
